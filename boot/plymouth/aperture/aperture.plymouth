@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=APERTURE equipment initialization
+Description=Original laboratory boot display
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/aperture
+ScriptFile=/usr/share/plymouth/themes/aperture/aperture.script

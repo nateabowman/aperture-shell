@@ -1,0 +1,13 @@
+Window.SetBackgroundTopColor(0.97,0.96,0.94);
+Window.SetBackgroundBottomColor(0.97,0.96,0.94);
+label=Sprite(); label.SetX(80); label.SetY(Window.GetHeight()/2-40);
+label.SetImage(Image.Text("APERTURE / EQUIPMENT INITIALIZATION",0.15,0.17,0.19));
+status=Sprite(); status.SetX(80); status.SetY(Window.GetHeight()/2+20);
+fun progress(time,percent) { status.SetImage(Image.Text("Boot progress: "+Math.Int(percent*100)+"%",0.15,0.17,0.19)); }
+fun message(text) { status.SetImage(Image.Text(text,0.15,0.17,0.19)); }
+Plymouth.SetBootProgressFunction(progress);
+Plymouth.SetMessageFunction(message);
+fun password(prompt,bullets) { message(prompt+" ["+bullets+" characters]"); }
+fun question(prompt,entry) { message(prompt+" "+entry); }
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);

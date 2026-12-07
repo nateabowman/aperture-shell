@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+import os
+from pathlib import Path
+config=Path(os.environ.get('XDG_CONFIG_HOME',Path.home()/'.config'))/'aperture/hyprland.lua'
+os.execvp('Hyprland',['Hyprland','--config',str(config)])

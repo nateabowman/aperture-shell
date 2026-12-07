@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+import os,sys,subprocess,json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+args=sys.argv[1:]
+cmd=args.pop(0) if args else 'diagnostics'
+qs=['qs','-p',str(root)]
+if cmd=='start': call=qs+['--no-duplicate','--daemonize']
+elif cmd in ('stop','close','lock','work','state'):call=['qs','ipc','-p',str(root),'call','aperture',cmd]
+elif cmd in ('launcher','overview','controls','settings','notifications','session','diagnostics'):
+ call=['qs','ipc','-p',str(root),'call','aperture','panel',cmd]
+elif cmd=='focus':call=['qs','ipc','-p',str(root),'call','aperture','focus',args[0] if args else '25']
+elif cmd in ('volume-up','volume-down','volume-mute'):
+ call=['wpctl','set-mute','@DEFAULT_AUDIO_SINK@','toggle'] if cmd=='volume-mute' else ['wpctl','set-volume','-l','1','@DEFAULT_AUDIO_SINK@','5%+' if cmd=='volume-up' else '5%-']
+else:sys.exit('Usage: aperturectl start|stop|launcher|overview|controls|settings|notifications|session|diagnostics|lock|work|focus [minutes; 0 cancels]|state|volume-up|volume-down|volume-mute')
+try:sys.exit(subprocess.call(call))
+except FileNotFoundError as e:sys.exit(str(e))

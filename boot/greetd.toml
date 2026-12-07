@@ -1,0 +1,6 @@
+# Example only. Installer never replaces config.toml or restarts greetd.
+[terminal]
+vt = 1
+[default_session]
+command = "Hyprland --config /usr/share/aperture/greeter/hyprland.lua"
+user = "greeter"

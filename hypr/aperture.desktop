@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=APERTURE OS
+Comment=Independent laboratory desktop (Hyprland / Quickshell)
+Exec=uwsm start -- %h/.local/bin/aperture-session
+Type=Application
+DesktopNames=Hyprland;APERTURE;
